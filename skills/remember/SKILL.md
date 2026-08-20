@@ -86,7 +86,7 @@ The filename prefix and the `type` field **must agree**. Soft cap 150 lines: a n
 read in one pass cannot be used in one pass.
 
 Frontmatter is a **closed list**. Do not add fields. Do not remove fields.
-
+Every field below is required — an unknown key or a missing key is a hard rejection.
 ```yaml
 ---
 id:             mem-YYYY-MM-DD-slug          # stable key. never reused, never renamed
