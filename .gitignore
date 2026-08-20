@@ -1,0 +1,12 @@
+# Test fixtures are generated per run and contain absolute local paths.
+tests/.fixtures/
+powershell/tests/.fixtures/
+
+# Scratch
+scratch/
+dist/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

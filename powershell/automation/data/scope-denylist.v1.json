@@ -1,0 +1,18 @@
+{
+  "ruleSetVersion": 1,
+  "note": "Patterns detect shapes of employer-specific content. Extend by creating v2; never edit this file.",
+  "rules": [
+    { "id": "R001", "category": "local-project-root",
+      "pattern": "(?i)[A-Z]:\\\\(?!Users\\\\[^\\\\]+\\\\OneDrive)[A-Za-z0-9 _.-]*(project|automation|builder|worktrees|sftp)[A-Za-z0-9 _.-]*" },
+    { "id": "R002", "category": "unc-path",
+      "pattern": "\\\\\\\\[A-Za-z0-9._-]+\\\\[A-Za-z0-9._$-]+" },
+    { "id": "R003", "category": "corporate-host",
+      "pattern": "(?i)https?://[A-Za-z0-9.-]*(intranet|internal|corp|sharepoint)[A-Za-z0-9.-]*" },
+    { "id": "R004", "category": "corporate-storage",
+      "pattern": "(?i)OneDrive\\s+-\\s+[A-Za-z]" },
+    { "id": "R005", "category": "sql-connection",
+      "pattern": "(?i)(server|data source)\\s*=\\s*[A-Za-z0-9._-]+;" },
+    { "id": "R006", "category": "email-address",
+      "pattern": "(?i)[A-Za-z0-9._%-]+@(?!example\\.(com|invalid|org))[A-Za-z0-9.-]+\\.[A-Za-z]{2,}" }
+  ]
+}

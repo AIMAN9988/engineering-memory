@@ -1,0 +1,22 @@
+{
+  "name": "engineering-memory",
+  "AIMAN9988": {
+    "name": "Mason Tseng"
+  },
+  "metadata": {
+    "description": "Engineering decision memory for coding agents",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "engineering-memory",
+      "description": "Capture an engineering decision as a durable memory note: a 2-3 question grill, then one structured note recording what was rejected, the constraint that settled it, and the condition that invalidates it",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/remember"
+      ]
+    }
+  ]
+}
+

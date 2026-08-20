@@ -1,0 +1,36 @@
+{
+  "name": "engineering-memory",
+  "version": "1.0.0",
+  "description": "Capture engineering decisions as durable, structured memory notes — with the reasoning that made them, not just the conclusion",
+  "homepage": "https://github.com/AIMAN9988/engineering-memory",
+  "repository": "https://github.com/AIMAN9988/engineering-memory",
+  "license": "MIT",
+  "keywords": [
+    "memory",
+    "decision-records",
+    "adr",
+    "obsidian",
+    "knowledge-management",
+    "agent-memory",
+    "skills"
+  ],
+  "skills": "./skills/",
+  "hooks": {},
+  "interface": {
+    "displayName": "Engineering Memory",
+    "shortDescription": "Record a decision with the reasoning that made it",
+    "longDescription": "A /remember skill that captures one engineering decision at a time. It runs a short grill for the three things sessions never produce on their own — what was rejected and why, the single constraint that settled it, and the checkable condition that invalidates it — then writes one structured, append-only note. Includes an optional PowerShell backend that makes the write and its Git backup a single action.",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "/remember",
+      "Record the decision we just made."
+    ],
+    "websiteURL": "https://github.com/AIMAN9988/engineering-memory"
+  }
+}
+
