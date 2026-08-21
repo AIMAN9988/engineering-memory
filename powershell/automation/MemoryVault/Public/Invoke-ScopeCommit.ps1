@@ -51,7 +51,13 @@ function Invoke-ScopeCommit {
 
     $modifiedTracked = @()
     if ($hasHead) {
-        $modifiedOut = git --git-dir=$GitDir --work-tree=$fullWorkTree diff --name-only HEAD -- @Paths 2>&1
+        # --ignore-cr-at-eol classifies EOL-only differences as unchanged. Notes are
+        # written LF but Obsidian rewrites on save, and .gitattributes '*.md -text'
+        # makes git record those bytes -- without this flag an ordinary read in the
+        # vault's own editor would block backup for the scope permanently. Verified
+        # to still catch content changes, content+EOL changes, non-EOL whitespace,
+        # and deletions (which use ls-files --deleted above, unaffected by this flag).
+        $modifiedOut = git --git-dir=$GitDir --work-tree=$fullWorkTree diff --name-only --ignore-cr-at-eol HEAD -- @Paths 2>&1
         if ($LASTEXITCODE -ne 0) { throw "GIT_DIFF_HEAD_FAILED: $Scope -- $modifiedOut" }
         $modifiedTracked = @($modifiedOut)
     }

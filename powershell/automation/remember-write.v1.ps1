@@ -33,7 +33,13 @@ $result = [ordered]@{
 $errors = [System.Collections.Generic.List[string]]::new()
 
 try {
-    $content = [Console]::In.ReadToEnd()
+    # Notes are written byte-exact by New-MemoryNote (raw FileStream) and
+    # .gitattributes marks *.md as -text, so git records EOL bytes literally.
+    # PowerShell appends a trailing CRLF when piping into a native process, so a
+    # note would be born with a stray CR that Obsidian strips on its next save --
+    # registering as a tracked modification and blocking backup permanently.
+    # Normalise to LF at the boundary so notes match what an editor will write.
+    $content = ([Console]::In.ReadToEnd()) -replace "\r\n?", "`n"
     if ([string]::IsNullOrWhiteSpace($content)) { throw 'EMPTY_CONTENT' }
 
     $target = Resolve-MemoryVault -MappingDirectory $MappingDirectory -Scope $Scope -Tier $Tier
